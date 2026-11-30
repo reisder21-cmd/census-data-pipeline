@@ -40,3 +40,4 @@ def load_settings(year: int) -> Settings:
     return Settings(
         api_key=api_key, year=year
     )
+
