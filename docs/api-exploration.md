@@ -18,3 +18,11 @@
 
 * The lesson to note: a field can be fine in one table or year and full of annotation codes in another, so the code must check every value
 ## API example -> curl -s https://api.census.gov/data/2024/acs/acs5\?get=NAME,B19013_001E,B19013_001M\&for=county:\005\&in=state:\15\&key=$CENSUS_API_KEY 
+
+## Annotation codes for data that is 'unavailable' See https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html
+<u>Code</u>	    <u>What it means</u>
+### -666666666	The estimate could not be computed because there were an insufficient number of sample observations.
+### -222222222	The margin of error could not be computed because there were an insufficient number of sample observations.
+### -555555555	A margin of error is not appropriate because the corresponding estimate is controlled to an independent population or housing estimate.
+### -888888888	this means the estimate is not applicable or not available.
+### -999999999, -777777777, -333333333	other "can't show a value" cases; see the Census page for each one's exact wording
