@@ -23,7 +23,7 @@ def run(year: int, storage: LocalStorage) -> dict:
     rows = fetch(settings)
     raw_path = storage.write_text(raw_key(year), json.dumps(rows))
     logger.info("Saved raw response (%d rows) to %s", len(rows), raw_path)
-    
+
     records = rows_to_records(rows, year)
 
     records_path = storage.write_text(records_key(year), to_json_lines(records))
@@ -33,7 +33,7 @@ def run(year: int, storage: LocalStorage) -> dict:
         "vintage": year,
         "records": len(records),
         "raw_path": raw_path,
-        "records_path": records_path
+        "records_path": records_path,
     }
 
 
