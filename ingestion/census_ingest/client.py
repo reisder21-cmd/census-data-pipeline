@@ -70,7 +70,7 @@ def fetch(settings: Settings) -> list[list[str]]:
             )
 
         if attempt < MAX_ATTEMPTS:
-            delay = 2**attempt + random.uniform(0, 1) # noqa: S311  jitter only, not security-sensitive
+            delay = 2**attempt + random.uniform(0, 1)  # noqa: S311  jitter only, not security-sensitive
             logger.info("Waiting %.1f seconds before retrying", delay)
             time.sleep(delay)
 
