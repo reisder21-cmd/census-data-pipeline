@@ -14,6 +14,7 @@ SAMPLE_ROWS = [["NAME", "state", "county"], ["Autauga County, Alabama", "01", "0
 
 # ---------- Plumbing: builds the fakes. No need to edit. ----------
 
+
 def make_response(status_code, json_data=None, text=""):
     """A fake API reply."""
     response = Mock()
@@ -47,6 +48,7 @@ def patch_get(monkeypatch, *outcomes):
 
 # ---------- Example (complete): success on the first try ----------
 
+
 def test_success_on_first_try(monkeypatch, settings, fake_sleep):
     fake_get = patch_get(monkeypatch, make_response(200, json_data=SAMPLE_ROWS))
 
@@ -58,6 +60,7 @@ def test_success_on_first_try(monkeypatch, settings, fake_sleep):
 
 
 # ---------- 1. Retries: 503, 503, then success ----------
+
 
 def test_retries_on_503_then_succeeds(monkeypatch, settings, fake_sleep):
     fake_get = patch_get(
@@ -76,6 +79,7 @@ def test_retries_on_503_then_succeeds(monkeypatch, settings, fake_sleep):
 
 # ---------- 2. A 400 stops immediately ----------
 
+
 def test_400_fails_immediately(monkeypatch, settings, fake_sleep):
     fake_get = patch_get(monkeypatch, make_response(400, text="error: unknown variable"))
 
@@ -87,11 +91,12 @@ def test_400_fails_immediately(monkeypatch, settings, fake_sleep):
 
 # ---------- 3. Security: the key never reaches the logs ----------
 
+
 def test_api_key_never_logged(monkeypatch, settings, fake_sleep, caplog):
-    caplog.set_level(logging.DEBUG)          # record every log message
+    caplog.set_level(logging.DEBUG)  # record every log message
     patch_get(
         monkeypatch,
-        requests.ConnectionError("failed: ...?key=test-key-123"),   # an error that CONTAINS the key
+        requests.ConnectionError("failed: ...?key=test-key-123"),  # an error that CONTAINS the key
         make_response(200, json_data=SAMPLE_ROWS),
     )
 
