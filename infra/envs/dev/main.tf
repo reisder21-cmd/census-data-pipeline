@@ -4,3 +4,10 @@ resource "aws_s3_account_public_access_block" "this" {
   ignore_public_acls      = true
   restrict_public_buckets = true
 }
+data "aws_caller_identity" "current" {}
+
+module "bronze" {
+  source      = "../../modules/s3_bucket"
+  bucket_name = "${var.project}-bronze-${data.aws_caller_identity.current.account_id}"
+
+}
